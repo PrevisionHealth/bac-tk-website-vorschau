@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bestenliste · LNGVTY. HEUTE.</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tk.css">
+<style>
+/* Eigenständiges Dashboard: nur Forest 10, Linien und Weiß. Keine Website-Navigation. */
+body.dash{background:var(--f10);color:var(--n98)}
+.dash .grain::after{z-index:0}
+.dhead{display:flex;align-items:center;gap:16px;padding:24px var(--gr);border-bottom:1px solid var(--line-d);position:relative;z-index:2}
+.dhead .tk{--mk:34px;color:var(--n98)}
+.dhead .wm{margin-left:4px}
+.dhead .sub{font-size:14px;color:var(--f80);margin-left:auto}
+.dmain{max-width:1100px;margin:0 auto;padding:clamp(48px,6vw,88px) var(--gr) 80px;position:relative;z-index:2}
+.dmain .lbl{color:var(--f80)}
+.dmain h1{margin-top:16px}
+.week{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:40px 0}
+.week div{padding:20px 22px;border:1px solid var(--line-d);border-radius:var(--r16)}
+.week small{display:block;font-size:13px;color:var(--f80)}.week b{display:block;font-weight:400;font-size:28px;margin-top:14px}
+.toast{display:none;align-items:center;gap:16px;margin-top:32px;padding:20px 22px;border-radius:var(--r16);background:var(--n98);color:var(--f10)}
+.toast svg{width:28px;height:28px;flex:none;color:var(--f30)}
+.show-toast .toast{display:flex}
+.tabs{display:flex;gap:8px;margin:8px 0 16px}
+.tabs button{min-height:40px;padding:8px 14px;border-radius:var(--r12);border:1px solid var(--line-d);background:none;font:inherit;font-size:14px;color:var(--n98);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--n98);color:var(--f10)}
+.lb{list-style:none;margin:0;padding:0;border-top:1px solid var(--line-d)}
+.lb li{display:grid;grid-template-columns:48px minmax(0,1fr) 110px 70px 56px;align-items:center;gap:12px;padding:15px 14px;border-bottom:1px solid var(--line-d);border-radius:var(--r12)}
+.lb li:nth-child(-n+3) .nm{font-size:21px}
+.lb .pos{font-size:14px;color:var(--f80)}.lb .nm{font-size:18px}
+.lb .lv{font-size:13px;color:var(--f80);justify-self:start;padding:3px 10px;border:1px solid var(--line-d);border-radius:var(--r8)}
+.lb .st{font-size:14px;color:var(--f80);text-align:right}
+.lb .pt{font-weight:400;font-size:24px;text-align:right;font-variant-numeric:tabular-nums}
+.lb li.me{background:var(--n98);color:var(--f10);border-color:transparent}.lb li.me .pos,.lb li.me .st,.lb li.me .lv{color:var(--f30)}.lb li.me .lv{border-color:var(--line)}
+.levels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
+.levels div{padding:18px;border-radius:var(--r16);border:1px solid var(--line-d)}
+.levels b{display:block;font-weight:400;font-size:21px}.levels small{font-size:13px;color:var(--f80)}
+.dfoot{display:flex;flex-wrap:wrap;gap:20px;padding:28px var(--gr);border-top:1px solid var(--line-d);font-size:14px;color:var(--f80);position:relative;z-index:2}
+.dfoot a{text-decoration:none}.dfoot a:hover{color:var(--n98)}
+@media(max-width:640px){.lb li{grid-template-columns:32px minmax(0,1fr) 54px 40px;padding:14px 8px}.lb .lv{display:none}.week{grid-template-columns:1fr}.levels{grid-template-columns:1fr 1fr}.dhead .sub{display:none}}
+</style>
+</head>
+<body class="dash grain" style="position:relative">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <!-- TK-Zeichen: Geometrie aus dem Präsentations-Vektor (48 × 55), Buchstaben in Inter Regular wie das ABC-Zeichen -->
+ <symbol id="tkm" viewBox="0 0 48 55" overflow="visible"><text x="-0.7" y="18.84" font-family="Inter, sans-serif" font-weight="400" font-size="25.9" fill="currentColor">T</text><text x="48.7" y="54.84" text-anchor="end" font-family="Inter, sans-serif" font-weight="400" font-size="25.9" fill="currentColor">K</text></symbol>
+ <symbol id="arr" viewBox="0 0 24 24"><path d="M3 12h17M14 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="ext" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/></symbol>
+ <symbol id="chk" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <!-- ABC-Zeichen des Blue Age Club: B oben mittig, A und C unten, Inter Regular wie das TK-Zeichen -->
+ <symbol id="abcm" viewBox="0 0 60 55" overflow="visible"><text x="30" y="18.84" text-anchor="middle" font-family="Inter, sans-serif" font-weight="400" font-size="25.9" fill="currentColor">B</text><text x="9" y="54.84" text-anchor="middle" font-family="Inter, sans-serif" font-weight="400" font-size="25.9" fill="currentColor">A</text><text x="51" y="54.84" text-anchor="middle" font-family="Inter, sans-serif" font-weight="400" font-size="25.9" fill="currentColor">C</text></symbol>
+ <symbol id="down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="dhead"><svg class="tk" aria-hidden="true"><use href="#tkm"/></svg><span class="wm">LNGVTY. HEUTE.</span><span class="sub">Bestenliste · Saison 2027</span></header>
+<main class="dmain" id="inhalt">
+  <p class="lbl">Bestenliste</p>
+  <h1 class="d1">Machen. Abhaken. Dranbleiben.</h1>
+  <div class="toast" role="status"><svg aria-hidden="true"><use href="#chk"/></svg><div><b style="font-weight:400;font-size:21px;display:block">Erledigt. Ein Punkt für Sie.</b><span style="font-size:15px;color:var(--f40)">Sie stehen jetzt auf Platz 7 · Serie: 8 Wochen</span></div></div>
+  <div class="week">
+    <div><small>Diese Woche</small><b>Wandsitzen</b></div>
+    <div><small>Schon erledigt</small><b>412 Menschen</b></div>
+    <div><small>Ihre Serie</small><b>8 Wochen</b></div>
+  </div>
+  <div class="tabs" role="group" aria-label="Zeitraum"><button aria-pressed="true" data-tab="gesamt">Gesamt</button><button aria-pressed="false" data-tab="monat">Dieser Monat</button></div>
+  <div id="lbwrap"><ol class="lb"><li><span class="pos">1</span><span class="nm">Anna K.</span><span class="lv">Ikaria</span><span class="st">14 Wo.</span><b class="pt">14</b></li><li><span class="pos">2</span><span class="nm">Michael S.</span><span class="lv">Ikaria</span><span class="st">9 Wo.</span><b class="pt">14</b></li><li><span class="pos">3</span><span class="nm">Petra W.</span><span class="lv">Ikaria</span><span class="st">13 Wo.</span><b class="pt">13</b></li><li><span class="pos">4</span><span class="nm">Jens H.</span><span class="lv">Ikaria</span><span class="st">6 Wo.</span><b class="pt">13</b></li><li><span class="pos">5</span><span class="nm">Sabine M.</span><span class="lv">Ikaria</span><span class="st">12 Wo.</span><b class="pt">12</b></li><li><span class="pos">6</span><span class="nm">Thomas B.</span><span class="lv">Ikaria</span><span class="st">4 Wo.</span><b class="pt">12</b></li><li class="me"><span class="pos">7</span><span class="nm">Claudia R. · Sie</span><span class="lv">Ikaria</span><span class="st">8 Wo.</span><b class="pt">12</b></li><li><span class="pos">8</span><span class="nm">Stefan L.</span><span class="lv">Okinawa</span><span class="st">11 Wo.</span><b class="pt">11</b></li><li><span class="pos">9</span><span class="nm">Katrin F.</span><span class="lv">Okinawa</span><span class="st">5 Wo.</span><b class="pt">11</b></li><li><span class="pos">10</span><span class="nm">Andreas G.</span><span class="lv">Okinawa</span><span class="st">3 Wo.</span><b class="pt">11</b></li><li><span class="pos">11</span><span class="nm">Julia P.</span><span class="lv">Okinawa</span><span class="st">10 Wo.</span><b class="pt">10</b></li><li><span class="pos">12</span><span class="nm">Markus D.</span><span class="lv">Okinawa</span><span class="st">7 Wo.</span><b class="pt">10</b></li><li><span class="pos">13</span><span class="nm">Nicole T.</span><span class="lv">Okinawa</span><span class="st">2 Wo.</span><b class="pt">10</b></li><li><span class="pos">14</span><span class="nm">Christian N.</span><span class="lv">Okinawa</span><span class="st">9 Wo.</span><b class="pt">9</b></li><li><span class="pos">15</span><span class="nm">Birgit Z.</span><span class="lv">Okinawa</span><span class="st">4 Wo.</span><b class="pt">9</b></li><li><span class="pos">16</span><span class="nm">Frank O.</span><span class="lv">Okinawa</span><span class="st">1 Wo.</span><b class="pt">9</b></li><li><span class="pos">17</span><span class="nm">Susanne V.</span><span class="lv">Okinawa</span><span class="st">8 Wo.</span><b class="pt">8</b></li><li><span class="pos">18</span><span class="nm">Martin E.</span><span class="lv">Okinawa</span><span class="st">3 Wo.</span><b class="pt">8</b></li><li><span class="pos">19</span><span class="nm">Heike J.</span><span class="lv">Okinawa</span><span class="st">6 Wo.</span><b class="pt">8</b></li><li><span class="pos">20</span><span class="nm">Oliver C.</span><span class="lv">Sardinien</span><span class="st">7 Wo.</span><b class="pt">7</b></li><li><span class="pos">21</span><span class="nm">Monika U.</span><span class="lv">Sardinien</span><span class="st">2 Wo.</span><b class="pt">7</b></li><li><span class="pos">22</span><span class="nm">Tobias A.</span><span class="lv">Sardinien</span><span class="st">5 Wo.</span><b class="pt">7</b></li><li><span class="pos">23</span><span class="nm">Kerstin I.</span><span class="lv">Sardinien</span><span class="st">6 Wo.</span><b class="pt">6</b></li><li><span class="pos">24</span><span class="nm">Ralf Q.</span><span class="lv">Sardinien</span><span class="st">1 Wo.</span><b class="pt">6</b></li><li><span class="pos">25</span><span class="nm">Silke Y.</span><span class="lv">Sardinien</span><span class="st">3 Wo.</span><b class="pt">6</b></li><li><span class="pos">26</span><span class="nm">Uwe X.</span><span class="lv">Sardinien</span><span class="st">5 Wo.</span><b class="pt">5</b></li><li><span class="pos">27</span><span class="nm">Andrea B.</span><span class="lv">Sardinien</span><span class="st">2 Wo.</span><b class="pt">5</b></li><li><span class="pos">28</span><span class="nm">Lars K.</span><span class="lv">Sardinien</span><span class="st">4 Wo.</span><b class="pt">4</b></li><li><span class="pos">29</span><span class="nm">Ingrid S.</span><span class="lv">Sardinien</span><span class="st">1 Wo.</span><b class="pt">4</b></li><li><span class="pos">30</span><span class="nm">Felix M.</span><span class="lv">Start</span><span class="st">3 Wo.</span><b class="pt">3</b></li></ol></div>
+  <p class="cap" style="margin-top:14px;color:var(--f80);text-align:right">Beispieldaten · 30 fiktive Namen</p>
+  <h2 class="h3" style="margin-top:72px">Stufen</h2>
+  <div class="levels"><div><b>Start</b><small>ab 1 Punkt</small></div><div><b>Sardinien</b><small>ab 4 Punkten</small></div><div><b>Okinawa</b><small>ab 8 Punkten</small></div><div><b>Ikaria</b><small>ab 12 Punkten</small></div></div>
+  <p class="cap" style="margin-top:28px;color:var(--f80);max-width:60ch">Ein Punkt pro erledigter Ausgabe. Es erscheinen nur Menschen, die bei der Anmeldung zugestimmt haben, mit Vorname und erstem Buchstaben des Nachnamens.</p>
+</main>
+<footer class="dfoot"><a href="heute.html">LNGVTY. HEUTE. abonnieren</a><a href="https://www.kaelicke.com/kontakt">Impressum</a><a href="https://www.kaelicke.com/kontakt">Datenschutz</a></footer>
+<script>
+{
+  const all = [['Anna', 'K', 14, 14], ['Michael', 'S', 14, 9], ['Petra', 'W', 13, 13], ['Jens', 'H', 13, 6], ['Sabine', 'M', 12, 12], ['Thomas', 'B', 12, 4], ['Claudia', 'R', 12, 8], ['Stefan', 'L', 11, 11], ['Katrin', 'F', 11, 5], ['Andreas', 'G', 11, 3], ['Julia', 'P', 10, 10], ['Markus', 'D', 10, 7], ['Nicole', 'T', 10, 2], ['Christian', 'N', 9, 9], ['Birgit', 'Z', 9, 4], ['Frank', 'O', 9, 1], ['Susanne', 'V', 8, 8], ['Martin', 'E', 8, 3], ['Heike', 'J', 8, 6], ['Oliver', 'C', 7, 7], ['Monika', 'U', 7, 2], ['Tobias', 'A', 7, 5], ['Kerstin', 'I', 6, 6], ['Ralf', 'Q', 6, 1], ['Silke', 'Y', 6, 3], ['Uwe', 'X', 5, 5], ['Andrea', 'B', 5, 2], ['Lars', 'K', 4, 4], ['Ingrid', 'S', 4, 1], ['Felix', 'M', 3, 3]];
+  const month = all.map(r => [r[0], r[1], Math.min(4, Math.round(r[2] / 3.5)), r[3]]).sort((a,b) => b[2]-a[2] || b[3]-a[3]);
+  const lv = p => p >= 12 ? 'Ikaria' : p >= 8 ? 'Okinawa' : p >= 4 ? 'Sardinien' : 'Start';
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+  const isMe = r => r[0] === 'Claudia' && r[1] === 'R';
+  const render = rows => '<ol class="lb">' + rows.map((r,i) => `<li${isMe(r)?' class="me"':''}><span class="pos">${i+1}</span><span class="nm">${esc(r[0])} ${esc(r[1])}.${isMe(r)?' · Sie':''}</span><span class="lv">${lv(r[2])}</span><span class="st">${r[3]} Wo.</span><b class="pt">${r[2]}</b></li>`).join('') + '</ol>';
+  document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    document.getElementById('lbwrap').innerHTML = render(b.dataset.tab === 'monat' ? month : all);
+  }));
+  if (location.hash === '#erledigt') document.body.classList.add('show-toast');
+}
+</script>
+</body>
+</html>
