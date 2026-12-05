@@ -23,7 +23,7 @@ LAYOUT  senkrechte Achse links, Linien laufen auf das TK-Zeichen zu; Radien 8/12
   --ax:clamp(64px,9vw,136px);--col:calc(var(--ax) + clamp(32px,4vw,64px));--gr:clamp(24px,4vw,56px);
   --ln:#C4C7C8;--ln-d:rgba(247,250,251,.35);--mk:40px;--gap:30px;
 }
-@media(max-width:720px){:root{--ax:24px;--col:52px;--gr:20px;--mk:32px;--gap:24px}}
+@media(max-width:720px){:root{--ax:36px;--col:60px;--gr:20px;--mk:26px;--gap:20px}}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--n98);color:var(--f30);font:400 16px/1.4 var(--font);font-feature-settings:"kern";overflow-x:clip}
@@ -682,3 +682,19 @@ details.more[open]>summary{display:none}
 .lp-hero .g56 .mega{font-size:clamp(44px,5.2vw,84px)}
 .lp-hero .g56 .mega .rv>span{white-space:nowrap}
 @media(max-width:520px){.lp-hero .g56 .mega{font-size:clamp(36px,10.4vw,48px)}}
+
+/* E-Book-Kopf: Foto oben rechts, weich ausgeblendet, damit der dunkle Teil wärmer wird */
+.lp-hero{overflow:hidden}
+.lp-photo{position:absolute;top:0;right:0;width:min(62%,920px);height:82%;z-index:0;pointer-events:none;
+  -webkit-mask:radial-gradient(120% 100% at 100% 0%,#000 30%,rgba(0,0,0,.55) 55%,transparent 80%);mask:radial-gradient(120% 100% at 100% 0%,#000 30%,rgba(0,0,0,.55) 55%,transparent 80%)}
+.lp-photo img{width:100%;height:100%;object-fit:cover;object-position:60% 35%;opacity:.62;filter:saturate(.9) sepia(.12) contrast(1.02)}
+.lp-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(200deg,rgba(255,196,140,.16) 0%,rgba(255,196,140,0) 45%)}
+.lp-hero .wrap{z-index:2}
+@media(max-width:900px){.lp-photo{width:100%;height:56%}.lp-photo img{opacity:.45}}
+/* Gemacht-Knopf in der Beispielausgabe */
+.nlm .did{display:flex;align-items:center;gap:16px;margin-top:18px;padding:16px 18px;border-radius:var(--r16);background:var(--f95)}
+.nlm .did p{font-size:14px;color:var(--f30)}
+.nlm .did .btn{flex:none;min-height:42px;padding:8px 14px;font-size:15px}
+@media(max-width:520px){.nlm .did{flex-direction:column;align-items:flex-start}}
+/* Große Zeilen: Unterlängen (g, y, p) nicht abschneiden */
+.mega .rv{padding-bottom:.16em;margin-bottom:-.1em}
