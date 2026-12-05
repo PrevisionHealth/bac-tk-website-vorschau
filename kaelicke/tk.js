@@ -171,3 +171,25 @@
   document.querySelectorAll('[data-click]').forEach(a => a.addEventListener('click', () => track(a.dataset.click)));
   document.querySelectorAll('.acc details').forEach(d => d.addEventListener('toggle', () => d.open && track('beispiel_aufgeklappt', { teil: d.dataset.part })));
 }
+
+/* PROBE · Haltung Wort für Wort, gesteuert über die Scroll-Position */
+{
+  const pin = document.querySelector('.pin');
+  if (pin) {
+    const words = [];
+    pin.querySelectorAll('.words > span').forEach(sp => {
+      const parts = sp.textContent.split(/\s+/).filter(Boolean);
+      sp.textContent = '';
+      parts.forEach((w, i) => { const e = document.createElement('span'); e.className = 'w'; e.textContent = w; sp.appendChild(e); if (i < parts.length - 1) sp.appendChild(document.createTextNode(' ')); words.push(e); });
+    });
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const upd = () => {
+      const r = pin.getBoundingClientRect(), span = pin.offsetHeight - innerHeight;
+      const p = Math.min(1, Math.max(0, (innerHeight * .35 - r.top) / (span * .75 + innerHeight * .35)));
+      const n = reduce ? words.length : Math.round(p * words.length);
+      words.forEach((w, i) => w.classList.toggle('on', i < n));
+    };
+    addEventListener('scroll', () => requestAnimationFrame(upd), { passive: true });
+    upd();
+  }
+}

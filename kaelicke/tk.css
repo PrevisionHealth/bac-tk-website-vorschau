@@ -23,7 +23,7 @@ LAYOUT  senkrechte Achse links, Linien laufen auf das TK-Zeichen zu; Radien 8/12
   --ax:clamp(64px,9vw,136px);--col:calc(var(--ax) + clamp(32px,4vw,64px));--gr:clamp(24px,4vw,56px);
   --ln:#C4C7C8;--ln-d:rgba(247,250,251,.35);--mk:40px;--gap:30px;
 }
-@media(max-width:720px){:root{--ax:24px;--col:52px;--gr:20px;--mk:32px;--gap:24px}}
+@media(max-width:720px){:root{--ax:36px;--col:60px;--gr:20px;--mk:26px;--gap:20px}}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--n98);color:var(--f30);font:400 16px/1.4 var(--font);font-feature-settings:"kern";overflow-x:clip}
@@ -541,3 +541,81 @@ details.more>summary.btn{margin-top:28px}
 .vtl small{color:var(--f50)!important}.vtl h3{color:var(--f10)!important}.vtl p{color:var(--f30)!important}
 .bacmk{display:flex;align-items:center;gap:16px;margin:0}
 .bacmk .abc{width:calc(34px * 60 / 55);height:34px;color:var(--f90);overflow:visible}
+
+/* Startseite: Newsletter nur kurz, Beispielausgabe auf heute.html */
+.nlpts{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid var(--line-d);max-width:460px}
+.nlpts li{padding:14px 0;border-bottom:1px solid var(--line-d);color:var(--f90);font-size:16px}
+.nl .btn.ghost{color:var(--n98)}
+/* Vorträge: Bühnenfoto */
+.vtpic img{object-position:50% 22%;filter:saturate(.95) contrast(1.03)}
+
+/* LNGVTY. HEUTE.: drei Stufen, Stand, Gruß in der Beispielausgabe */
+.nlm .lvl3{margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}
+.nlm .lvl3 ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.nlm .lvl3 li{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r12);font-size:15px}
+.nlm .lvl3 b{font-weight:500;color:var(--f10)}.nlm .lvl3 span{color:var(--f30)}.nlm .lvl3 em{font-style:normal;font-size:13px;color:var(--f50)}
+.nlm .done{flex-direction:column;align-items:flex-start}
+.nlm .b3{display:flex;flex-wrap:wrap;gap:8px}.nlm .b3 .btn{min-height:42px;padding:8px 14px;font-size:15px}
+.nlm .stand{display:flex;gap:10px;align-items:center;margin-top:18px;padding:12px 14px;border-radius:var(--r12);background:var(--f95);font-size:15px;color:var(--f20)}
+.nlm .stand svg{width:18px;height:18px;flex:none;color:var(--f30)}.nlm .stand b{font-weight:500}
+.nlm .gruss{margin-top:18px;padding:18px 0 0;border-top:1px solid var(--line)}
+.nlm .gruss p+p{margin-top:10px}.nlm .gruss p:not(.k){font-size:15px;color:var(--f20)}
+@media(max-width:520px){.nlm .lvl3 li{grid-template-columns:1fr auto}.nlm .lvl3 span{grid-column:1/-1;grid-row:2}}
+
+/* Punkte erklärt */
+.pkt{background:var(--n95)}
+.pkt .d1{color:var(--f10)}
+.prules{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.prules li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;padding:22px 0;border-bottom:1px solid var(--line)}
+.prules small{font-size:14px;color:var(--f50);padding-top:6px}
+.prules h3{font-size:clamp(21px,2vw,26px);font-weight:400;line-height:1.3;margin:0;color:var(--f10)}
+.prules p{margin-top:6px;color:var(--f30);max-width:46ch}
+.calc{position:relative;overflow:hidden;background:var(--f10);color:var(--n98);border-radius:var(--r30);padding:30px;box-shadow:var(--sh-xl)}
+.calc::after{content:"";position:absolute;inset:0;background:var(--grain);opacity:.22;mix-blend-mode:overlay;pointer-events:none}
+.calc .k{color:var(--f80)}
+.calc .who{font-size:clamp(19px,1.8vw,22px);line-height:1.35;margin-top:10px;max-width:30ch}
+.calc .wk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:24px}
+.calc .wk div{padding:14px 12px;border:1px solid var(--line-d);border-radius:var(--r16);position:relative;z-index:1}
+.calc .wk small{display:block;font-size:12px;color:var(--f80)}
+.calc .wk b{display:block;font-weight:400;font-size:clamp(34px,3.4vw,48px);line-height:1.1;margin-top:8px;font-variant-numeric:tabular-nums}
+.calc .wk span{font-size:13px;color:var(--f90)}
+.calc .wk .bn{background:rgba(209,232,215,.12);border-color:var(--f80)}
+.calc .sum{display:flex;justify-content:space-between;align-items:baseline;margin-top:22px;padding-top:18px;border-top:1px solid var(--line-d);position:relative;z-index:1}
+.calc .sum span{color:var(--f80)}.calc .sum b{font-weight:400;font-size:clamp(40px,4vw,60px);letter-spacing:-.02em}
+.calc .btn{margin-top:22px;position:relative;z-index:1;background:var(--n98);border-color:var(--n98);color:var(--f10)}
+@media(max-width:520px){.calc .wk{grid-template-columns:1fr 1fr}}
+
+/* PROBE · Einrasten an zwei Stellen
+   1) Haltung: der Abschnitt bleibt stehen, der Satz füllt sich Wort für Wort beim Scrollen
+   2) Zehn Regeln: Karten bleiben oben hängen und legen sich beim Scrollen übereinander */
+.pin{position:relative;height:165svh;background:var(--n98)}
+.pin .pinbox{position:sticky;top:0;height:100svh;display:flex;align-items:center}
+.pin .pinbox .wrap{width:100%}
+.pin .words{max-width:24ch}
+.pin .words .w{color:var(--f10);opacity:.14;transition:opacity .25s linear}
+.pin .words .s2 .w{color:var(--f50)}
+.pin .words .w.on{opacity:1}
+.pin .words .s2{display:block;margin-top:.35em}
+@media(prefers-reduced-motion:reduce){.pin{height:auto;padding:clamp(120px,13vw,190px) 0}.pin .pinbox{position:static;height:auto}.pin .words .w{opacity:1}}
+
+
+.pin .words{font-size:clamp(34px,4.8vw,76px);line-height:1.15;letter-spacing:-.02em;max-width:21ch}
+.pin .vax::before{display:none}.pin .vax::after{top:0}
+
+/* Fünf Punkte als Kartenstapel: jede Karte bleibt oben hängen, die nächste legt sich darüber */
+.pstack{list-style:none;margin:clamp(48px,6vw,88px) 0 0;padding:0}
+.pstack li{position:sticky;top:calc(108px + var(--i) * 16px);display:grid;grid-template-columns:minmax(70px,1fr) minmax(0,7fr);gap:clamp(16px,3vw,44px);align-items:start;
+  min-height:clamp(170px,18vw,220px);margin-bottom:16vh;padding:clamp(26px,3vw,40px) clamp(24px,3.4vw,48px);border-radius:var(--r30);
+  background:var(--n98);color:var(--f30);box-shadow:0 -10px 34px rgba(0,0,0,.18),var(--sh-l)}
+.pstack li:last-child{margin-bottom:0}
+.pstack small{font-size:clamp(44px,5vw,80px);line-height:1;letter-spacing:-.03em;color:var(--f80);font-variant-numeric:tabular-nums}
+.pstack h3{font-size:clamp(26px,2.8vw,40px);line-height:1.15;letter-spacing:-.015em;font-weight:400;margin:0;color:var(--f10)}
+.pstack p{margin-top:12px;font-size:clamp(17px,1.4vw,19px);max-width:52ch}
+@media(max-width:720px){.pstack li{top:calc(84px + var(--i) * 10px);grid-template-columns:1fr;gap:8px;margin-bottom:10vh}.pstack small{font-size:40px}}
+@media(prefers-reduced-motion:reduce){.pstack li{position:static;margin-bottom:12px}}
+.nlm .x3{position:relative;margin-top:24px;padding:16px 18px 16px;border-radius:var(--r16);border:1px solid var(--line)}
+.nlm .x3 p:not(.k){font-size:15px;color:var(--f20);margin-top:4px;max-width:30ch}.nlm .x3 b{font-weight:500}
+.nlm .x3 .dots{position:absolute;right:18px;top:50%;transform:translateY(-50%);display:flex;gap:6px}
+.nlm .x3 .dots i{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--f30)}
+.nlm .done .btn{margin-top:4px}
+.nlm .x3 .dots i{background:none!important;opacity:1!important}
