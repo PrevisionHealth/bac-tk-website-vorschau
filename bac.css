@@ -776,3 +776,19 @@ details.more[open]>summary{display:none}
 .nlx .xh .wmk,.nlx .xf .wmk{width:120px}
 .nlx .xh>*{position:relative;z-index:1}
 .nlx .xh .meta,.nlx .xh p{max-width:none}
+/* 06.12. Handy: Linie in E-Book- und Newsletter-Kopf mit Abstand zum Logo */
+@media(max-width:720px){.lp-hero{--cy:112px}}
+a.wmk{display:block}
+.foot a.wmk:hover{opacity:.8}
+/* 06.12. Impressum und Datenschutz */
+.legal{padding-top:clamp(150px,15vw,210px)}
+.legal h1.d1{color:var(--f10);hyphens:manual}
+.legal .lgdraft{margin-top:16px;font-size:14px;color:var(--f50)}
+.legaltext{max-width:70ch;margin-top:clamp(40px,5vw,64px);color:var(--f30);font-size:17px;line-height:1.65}
+.legaltext h2{font-size:21px;line-height:1.3;font-weight:400;color:var(--f10);margin:44px 0 12px}
+.legaltext h2:first-child{margin-top:0}
+.legaltext p+p{margin-top:12px}
+.legaltext b{font-weight:500;color:var(--f20)}
+.legaltext a{color:var(--f10);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.legaltext .lgnote{padding:18px 20px;border-radius:var(--r16);background:var(--f95);margin-bottom:40px;font-size:15px}
+.legaltext .todo{background:var(--f90);color:var(--f10);padding:1px 6px;border-radius:4px;font-size:.9em}
