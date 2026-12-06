@@ -622,3 +622,43 @@ details.more>summary.btn{margin-top:28px}
 /* 06.12.: Beispiel deutlich kennzeichnen */
 .mclient .chrome .bsp{margin-left:auto;font-style:normal;font-size:12px;padding:3px 10px;border-radius:var(--r8);background:var(--f90);color:var(--f10)}
 .bspnote{margin-top:14px;font-size:14px;color:var(--f80)}
+/* 06.12. Handy: Themenliste Vorträge einspaltig, Linie im Newsletter-Kopf über dem Text */
+@media(max-width:720px){
+  .vtl li{grid-template-columns:40px minmax(0,1fr)}
+  .vtl p{grid-column:2}
+  .lphero{--cy:112px}
+}
+/* 06.12. Zeichnung Wandsitzen in der Beispielausgabe */
+.nlm .ill{margin:0 28px;padding:18px 16px 14px;border-radius:var(--r16);background:var(--f95);color:var(--f30)}
+.nlm .ill svg{display:block;width:100%;height:auto}
+.nlm .ill .wl{stroke:var(--f60);stroke-width:2}
+.nlm .ill .c4{color:var(--f40)}
+.nlm .ill .fig path{fill:none;stroke:var(--f30);stroke-width:13;stroke-linecap:round;stroke-linejoin:round}
+.nlm .ill .head{fill:var(--f30)}
+.nlm .ill .hair{fill:none;stroke:var(--n80);stroke-width:7;stroke-linecap:round}
+.nlm .ill .gl{fill:none;stroke:var(--n98);stroke-width:2.2}
+.nlm .ill .ang{fill:none;stroke:var(--f60);stroke-width:2}
+.nlm .ill .lab line{stroke:var(--f60);stroke-width:1.2}
+.nlm .ill text{font:400 18px/1 Inter,system-ui,sans-serif;fill:var(--f30)}
+.nlm .ill .tim rect{fill:var(--f30)}
+.nlm .ill .tim text{fill:var(--n98);font-size:24px}
+.nlm .ill .tims{font-size:15px;fill:var(--f50)}
+.nlm .ill figcaption{font-size:12px;line-height:1.5;color:var(--f50);margin-top:10px}
+@media(max-width:520px){.nlm .ill{margin:0 18px;padding:14px 10px 12px}}
+/* 06.12. BAC-Logo im Fuß, verlinkt */
+.baclogo{display:inline-flex;align-items:center;padding:6px 0;margin-right:4px}
+.bacwm{display:block;width:128px;aspect-ratio:2440/228;background:var(--n98);-webkit-mask:url(img/bac-wortmarke.png) left center/contain no-repeat;mask:url(img/bac-wortmarke.png) left center/contain no-repeat;transition:opacity .3s}
+.baclogo:hover .bacwm{opacity:.75}
+.baclogo:focus-visible{outline:2px solid var(--f90);outline-offset:4px;border-radius:4px}
+/* 06.12. Impressum und Datenschutz */
+.legal{padding-top:clamp(150px,15vw,210px)}
+.legal h1.d1{color:var(--f10);hyphens:manual}
+.legal .lgdraft{margin-top:16px;font-size:14px;color:var(--f50)}
+.legaltext{max-width:70ch;margin-top:clamp(40px,5vw,64px);color:var(--f30);font-size:17px;line-height:1.65}
+.legaltext h2{font-size:21px;line-height:1.3;font-weight:400;color:var(--f10);margin:44px 0 12px}
+.legaltext h2:first-child{margin-top:0}
+.legaltext p+p{margin-top:12px}
+.legaltext b{font-weight:500;color:var(--f20)}
+.legaltext a{color:var(--f10);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.legaltext .lgnote{padding:18px 20px;border-radius:var(--r16);background:var(--f95);margin-bottom:40px;font-size:15px}
+.legaltext .todo{background:var(--f90);color:var(--f10);padding:1px 6px;border-radius:4px;font-size:.9em}
