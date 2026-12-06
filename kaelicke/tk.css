@@ -662,3 +662,11 @@ details.more>summary.btn{margin-top:28px}
 .legaltext a{color:var(--f10);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
 .legaltext .lgnote{padding:18px 20px;border-radius:var(--r16);background:var(--f95);margin-bottom:40px;font-size:15px}
 .legaltext .todo{background:var(--f90);color:var(--f10);padding:1px 6px;border-radius:4px;font-size:.9em}
+/* 06.12. kleine Skizze statt großer Grafik */
+.nlm .taskrow{display:flex;gap:18px;align-items:flex-start}
+.nlm .taskrow .l{flex:1}
+.nlm .sk{flex:none;width:84px;margin:2px 0 0;text-align:center}
+.nlm .sk svg{display:block;width:84px;height:84px}
+.nlm .sk path,.nlm .sk circle{fill:none;stroke:var(--f40);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nlm .sk .w{stroke:var(--f70);stroke-width:1.4}
+.nlm .sk figcaption{font-size:11px;color:var(--f50);margin-top:2px}
