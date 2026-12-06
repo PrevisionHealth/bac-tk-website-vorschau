@@ -619,3 +619,6 @@ details.more>summary.btn{margin-top:28px}
 .nlm .x3 .dots i{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--f30)}
 .nlm .done .btn{margin-top:4px}
 .nlm .x3 .dots i{background:none!important;opacity:1!important}
+/* 06.12.: Beispiel deutlich kennzeichnen */
+.mclient .chrome .bsp{margin-left:auto;font-style:normal;font-size:12px;padding:3px 10px;border-radius:var(--r8);background:var(--f90);color:var(--f10)}
+.bspnote{margin-top:14px;font-size:14px;color:var(--f80)}
